@@ -10,6 +10,7 @@ const cn = (...i) => twMerge(clsx(i));
 const OUT = "docs";
 mkdirSync(`${OUT}/contact`, { recursive: true });
 mkdirSync(`${OUT}/privacy`, { recursive: true });
+mkdirSync(`${OUT}/terms`, { recursive: true });
 mkdirSync(`${OUT}/assets`, { recursive: true });
 
 // ---------- config (from src/lib/btp-config.js) ----------
@@ -237,6 +238,7 @@ function footer() {
     <div class="flex flex-col gap-3 text-sm md:items-end">
       <a href="/contact/" class="transition-colors hover:text-primary">Contact Us</a>
       <a href="/privacy/" class="transition-colors hover:text-primary">Privacy Policy</a>
+      <a href="/terms/" class="transition-colors hover:text-primary">Terms</a>
       <a href="/#offer" class="mt-2 inline-flex h-10 items-center justify-center rounded-full bg-primary px-5 text-[0.85rem] font-medium text-primary-foreground transition-opacity hover:opacity-90 md:self-end">Get My Cash Offer</a>
     </div>
   </div>
@@ -564,6 +566,7 @@ const sections = [
   ["What we collect", "When you fill in the offer form or the contact form, we collect the details you enter: your name, phone number, email address, property address, and anything you tell us about the home or your plans. We also receive any message you send us."],
   ["Why we collect it", "We use these details to prepare a cash offer for your property, to answer your questions, and to respond to your enquiry. That's it."],
   ["We do not sell your information", "We do not sell, rent, or trade your personal information. We don't share it with marketing companies."],
+  ["Text messages", "If you give us your mobile number and agree to be contacted, we may text you about your inquiry, a property, or real estate services. Message frequency varies. Message and data rates may apply. Reply STOP at any time to opt out or HELP for help. Your mobile information and text-message consent will not be sold or shared with third parties for promotional or marketing purposes. See our Text Messaging Terms at https://believetheprocess.com/terms/."],
   ["Who may see it", "Your details are seen by the people at Believe The Process Ventures LLC who work on your enquiry. We may share them with service providers who help us run this website or complete a sale, such as title and escrow companies, but only as needed to do that work."],
   ["Cookies and tracking", "This website does not use advertising cookies or third-party tracking. If that changes, we will update this page."],
   ["How long we keep it", "We keep your details for as long as we need them to handle your enquiry and for our normal business records. You can ask us to delete them at any time."],
@@ -592,6 +595,33 @@ writeFileSync(
       "How Believe The Process Ventures LLC collects and uses the name, phone, email and property details you share through this website.",
     canonical: `${SITE_URL}/privacy`,
     body: privacyBody,
+  }),
+);
+
+// SMS terms page
+const smsParas = [
+  `${site.legalName} ("Believe The Process") sends text messages to people who have inquired about buying, selling, or the value of a home. By giving us your mobile number and agreeing to be contacted, you consent to receive texts from Adan Mantilla, a licensed agent with Real Estate Experts, Jason Mitchell Group.`,
+  "Consent is not a condition of any purchase or service. Message frequency varies. Message and data rates may apply. Reply STOP at any time to cancel, or HELP for help. Carriers are not liable for delayed or undelivered messages.",
+];
+const smsBody = `
+<section class="py-14 md:py-20">
+  <div class="${cn(container, "mx-auto max-w-3xl")}">
+    <p class="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-muted-foreground">Legal</p>
+    <h1 class="mt-4 text-[2rem] leading-tight md:text-[2.6rem]">Text Messaging Terms</h1>
+    <div class="mt-8 space-y-5">
+      ${smsParas.map((t) => `<p class="text-[0.96rem] leading-relaxed text-muted-foreground">${esc(t).replace(/&#39;/g, "'").replace(/&quot;/g, '"')}</p>`).join("\n      ")}
+      <p class="text-[0.96rem] leading-relaxed text-muted-foreground"><span class="font-medium text-foreground">Contact:</span> <a href="${site.phoneHref}" class="underline underline-offset-4 hover:text-foreground">${site.phone}</a> or <a href="mailto:${site.email}" class="underline underline-offset-4 hover:text-foreground">${site.email}</a></p>
+      <p class="text-[0.96rem] leading-relaxed text-muted-foreground">See our <a href="/privacy/" class="underline underline-offset-4 hover:text-foreground">Privacy Policy</a>.</p>
+    </div>
+  </div>
+</section>`;
+writeFileSync(
+  `${OUT}/terms/index.html`,
+  page({
+    title: "Terms | Believe The Process Ventures",
+    description: "Terms for receiving text messages from Believe The Process Ventures LLC after you inquire about buying, selling, or the value of a home.",
+    canonical: `${SITE_URL}/terms/`,
+    body: smsBody,
   }),
 );
 

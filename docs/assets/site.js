@@ -70,6 +70,13 @@
       });
       if (data._honey) return; // bot
 
+      var sms = form.querySelector('input[name="Text message consent"]');
+      if (sms) {
+        data["Text message consent"] = sms.checked
+          ? "YES - agreed to receive texts (" + new Date().toISOString() + ")"
+          : "No";
+      }
+
       var who = data["Full name"] || "Website visitor";
       data._subject = (type === "offer" ? "Cash offer request – " : "Website message – ") + who;
       data._template = "table";

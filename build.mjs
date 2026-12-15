@@ -111,6 +111,15 @@ function selectField({ id, name, label, className, options, placeholder }) {
   return field(id, label, false, className, `<select id="${id}" name="${esc(name)}" class="${cls}">${opts}</select>`);
 }
 
+// SMS consent checkbox (unchecked by default; consent is not a condition of purchase, so it is not required to submit)
+function smsConsent(idPrefix) {
+  const lnk = (u, t) => `<a href="${u}" class="underline underline-offset-4 hover:text-foreground">${t}</a>`;
+  return `<div class="mt-5 flex items-start gap-3">
+    <input type="checkbox" id="${idPrefix}-sms" name="Text message consent" value="Yes" class="mt-1 h-4 w-4 shrink-0 rounded border border-input accent-primary">
+    <label for="${idPrefix}-sms" class="text-xs leading-relaxed text-muted-foreground">By checking this box, I agree to receive text messages from ${site.legalName} and Adan Mantilla of Real Estate Experts, Jason Mitchell Group about my inquiry and real estate services at the number provided. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our ${lnk("/terms/", "Terms")} and ${lnk("/privacy/", "Privacy Policy")}.</label>
+  </div>`;
+}
+
 const honeypot = `<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">`;
 const spinnerLabel = (t) => `<span data-label>${t}</span>`;
 
@@ -132,8 +141,8 @@ function offerForm(idPrefix = "offer", className = "") {
     ${selectField({ id: `${idPrefix}-timeline`, name: "Selling timeline", label: "When do you want to sell?", placeholder: "Select an option", options: ["ASAP", "1-3 months", "Just exploring"] })}
   </div>
   <p data-error class="mt-4 hidden text-sm text-destructive" role="alert">Something went wrong. Please call us at ${site.phone}.</p>
+  ${smsConsent(idPrefix)}
   <button type="submit" class="${btn({ size: "lg", className: "mt-5 h-12 w-full rounded-full text-[0.95rem]" })}">${spinnerLabel("Get My Cash Offer")}</button>
-  <p class="mt-3 text-center text-xs text-muted-foreground">We'll only use your details to prepare your offer.</p>
 </form>
 <div data-lead-success="offer" class="${successCls}">
   ${icon("circle-check", "h-9 w-9 text-primary")}
@@ -156,6 +165,7 @@ function contactForm() {
     ${textAreaField({ id: "contact-message", name: "Message", label: "Message", required: true, className: "sm:col-span-2", placeholder: "Tell us how we can help." })}
   </div>
   <p data-error class="mt-4 hidden text-sm text-destructive" role="alert">Something went wrong. Please call us at ${site.phone}.</p>
+  ${smsConsent("contact")}
   <button type="submit" class="${btn({ size: "lg", className: "mt-5 h-12 w-full rounded-full text-[0.95rem]" })}">${spinnerLabel("Send message")}</button>
 </form>
 <div data-lead-success="contact" class="${successCls}">

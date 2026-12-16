@@ -116,7 +116,7 @@ function smsConsent(idPrefix) {
   const lnk = (u, t) => `<a href="${u}" class="underline underline-offset-4 hover:text-foreground">${t}</a>`;
   return `<div class="mt-5 flex items-start gap-3">
     <input type="checkbox" id="${idPrefix}-sms" name="Text message consent" value="Yes" class="mt-1 h-4 w-4 shrink-0 rounded border border-input accent-primary">
-    <label for="${idPrefix}-sms" class="text-xs leading-relaxed text-muted-foreground">By checking this box, I agree to receive text messages from ${site.legalName} and Adan Mantilla of Real Estate Experts, Jason Mitchell Group about my inquiry and real estate services at the number provided. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our ${lnk("/terms/", "Terms")} and ${lnk("/privacy/", "Privacy Policy")}.</label>
+    <label for="${idPrefix}-sms" class="text-xs leading-relaxed text-muted-foreground">By checking this box, I agree to receive text messages, including marketing messages, from Believe The Process Ventures LLC and Adan Mantilla of Real Estate Experts, Jason Mitchell Group about my inquiry, properties and real estate services at the number provided. Consent is not a condition of purchase. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. We will not share mobile information with third parties for promotional or marketing purposes. See our ${lnk("/terms/", "Terms")} and ${lnk("/privacy/", "Privacy Policy")}.</label>
   </div>`;
 }
 
@@ -135,7 +135,7 @@ function offerForm(idPrefix = "offer", className = "") {
   <div class="mt-5 grid gap-4 sm:grid-cols-2">
     ${textField({ id: `${idPrefix}-address`, name: "Property address", label: "Property address", required: true, className: "sm:col-span-2", placeholder: "123 Main St, San Jose, CA", autocomplete: "street-address" })}
     ${textField({ id: `${idPrefix}-name`, name: "Full name", label: "Full name", required: true, placeholder: "Your name", autocomplete: "name" })}
-    ${textField({ id: `${idPrefix}-phone`, name: "Phone", label: "Phone", required: true, type: "tel", placeholder: "(415) 555-0123", autocomplete: "tel" })}
+    ${textField({ id: `${idPrefix}-phone`, name: "Phone", label: "Phone", required: false, type: "tel", placeholder: "(415) 555-0123", autocomplete: "tel" })}
     ${textField({ id: `${idPrefix}-email`, name: "email", label: "Email", required: true, type: "email", className: "sm:col-span-2", placeholder: "you@example.com", autocomplete: "email" })}
     ${selectField({ id: `${idPrefix}-condition`, name: "Condition", label: "What condition is the home in?", placeholder: "Select an option", options: ["Move-in ready", "Needs some work", "Needs major repairs"] })}
     ${selectField({ id: `${idPrefix}-timeline`, name: "Selling timeline", label: "When do you want to sell?", placeholder: "Select an option", options: ["ASAP", "1-3 months", "Just exploring"] })}
@@ -160,7 +160,7 @@ function contactForm() {
   ${honeypot}
   <div class="grid gap-4 sm:grid-cols-2">
     ${textField({ id: "contact-name", name: "Full name", label: "Full name", required: true, placeholder: "Your name", autocomplete: "name" })}
-    ${textField({ id: "contact-phone", name: "Phone", label: "Phone", required: true, type: "tel", placeholder: "(415) 555-0123", autocomplete: "tel" })}
+    ${textField({ id: "contact-phone", name: "Phone", label: "Phone", required: false, type: "tel", placeholder: "(415) 555-0123", autocomplete: "tel" })}
     ${textField({ id: "contact-email", name: "email", label: "Email", required: true, type: "email", className: "sm:col-span-2", placeholder: "you@example.com", autocomplete: "email" })}
     ${textAreaField({ id: "contact-message", name: "Message", label: "Message", required: true, className: "sm:col-span-2", placeholder: "Tell us how we can help." })}
   </div>
@@ -576,7 +576,7 @@ const sections = [
   ["What we collect", "When you fill in the offer form or the contact form, we collect the details you enter: your name, phone number, email address, property address, and anything you tell us about the home or your plans. We also receive any message you send us."],
   ["Why we collect it", "We use these details to prepare a cash offer for your property, to answer your questions, and to respond to your enquiry. That's it."],
   ["We do not sell your information", "We do not sell, rent, or trade your personal information. We don't share it with marketing companies."],
-  ["Text messages", "If you give us your mobile number and agree to be contacted, we may text you about your inquiry, a property, or real estate services. Message frequency varies. Message and data rates may apply. Reply STOP at any time to opt out or HELP for help. Your mobile information and text-message consent will not be sold or shared with third parties for promotional or marketing purposes. See our Text Messaging Terms at https://believetheprocess.com/terms/."],
+  ["Text messages", "If you give us your mobile number and agree to be contacted, we may text you about your inquiry, a property, or real estate services. Message frequency varies. Message and data rates may apply. Reply STOP at any time to opt out or HELP for help. Text-message opt-in data and consent will not be sold or shared with any third parties, including the title and escrow companies mentioned below. Your mobile information will not be shared with third parties for promotional or marketing purposes. See our Text Messaging Terms at https://believetheprocess.com/terms/."],
   ["Who may see it", "Your details are seen by the people at Believe The Process Ventures LLC who work on your enquiry. We may share them with service providers who help us run this website or complete a sale, such as title and escrow companies, but only as needed to do that work."],
   ["Cookies and tracking", "This website does not use advertising cookies or third-party tracking. If that changes, we will update this page."],
   ["How long we keep it", "We keep your details for as long as we need them to handle your enquiry and for our normal business records. You can ask us to delete them at any time."],

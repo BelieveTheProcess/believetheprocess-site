@@ -116,7 +116,7 @@ function smsConsent(idPrefix) {
   const lnk = (u, t) => `<a href="${u}" class="underline underline-offset-4 hover:text-foreground">${t}</a>`;
   return `<div class="mt-5 flex items-start gap-3">
     <input type="checkbox" id="${idPrefix}-sms" name="Text message consent" value="Yes" class="mt-1 h-4 w-4 shrink-0 rounded border border-input accent-primary">
-    <label for="${idPrefix}-sms" class="text-xs leading-relaxed text-muted-foreground">By checking this box, I agree to receive text messages, including marketing messages, from Believe The Process Ventures LLC and Adan Mantilla of Real Estate Experts, Jason Mitchell Group about my inquiry, properties and real estate services at the number provided. Consent is not a condition of purchase. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. We will not share mobile information with third parties for promotional or marketing purposes. See our ${lnk("/terms/", "Terms")} and ${lnk("/privacy/", "Privacy Policy")}.</label>
+    <label for="${idPrefix}-sms" class="text-xs leading-relaxed text-muted-foreground">By checking this box, I agree to receive text messages, including marketing messages, from Believe The Process Ventures LLC about my inquiry, properties and real estate services at the number provided. Consent is not a condition of purchase. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. We will not share mobile information with third parties for promotional or marketing purposes. See our ${lnk("/terms/", "Terms")} and ${lnk("/privacy/", "Privacy Policy")}.</label>
   </div>`;
 }
 
@@ -610,8 +610,9 @@ writeFileSync(
 
 // SMS terms page
 const smsParas = [
-  `${site.legalName} ("Believe The Process") sends text messages to people who have inquired about buying, selling, or the value of a home. By giving us your mobile number and agreeing to be contacted, you consent to receive texts from Adan Mantilla, a licensed agent with Real Estate Experts, Jason Mitchell Group.`,
-  "Consent is not a condition of any purchase or service. Message frequency varies. Message and data rates may apply. Reply STOP at any time to cancel, or HELP for help. Carriers are not liable for delayed or undelivered messages.",
+  `${site.legalName} ("Believe The Process") sends text messages, including marketing messages, to people who have inquired about buying, selling, or the value of a home, and who have checked the optional text-message consent box on our website forms. By checking that box and giving us your mobile number, you agree to receive text messages from ${site.legalName} about your inquiry, properties and real estate services at the number provided.`,
+  "Consent is not a condition of any purchase or service. Message frequency may vary. Message and data rates may apply. Reply STOP at any time to opt out, or HELP for help. Carriers are not liable for delayed or undelivered messages.",
+  "We will not share mobile information with third parties for promotional or marketing purposes. Text-message opt-in data and consent will not be sold or shared with any third parties.",
 ];
 const smsBody = `
 <section class="py-14 md:py-20">
